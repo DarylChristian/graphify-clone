@@ -1,0 +1,110 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "graphifyy"
+version = "0.8.35"
+description = "AI coding assistant skill for VS Code Copilot Chat — turn any folder of code, docs, papers, images, or videos into a queryable knowledge graph"
+readme = "README.md"
+license = { file = "LICENSE" }
+keywords = ["vscode", "copilot", "github-copilot", "knowledge-graph", "rag", "graphrag", "community-detection", "tree-sitter", "llm"]
+requires-python = ">=3.10"
+dependencies = [
+    "networkx>=3.4",
+    "datasketch>=1.6",
+    "rapidfuzz>=3.0",
+    "tree-sitter>=0.23.0",
+    "tree-sitter-python",
+    "tree-sitter-javascript",
+    "tree-sitter-typescript",
+    "tree-sitter-go",
+    "tree-sitter-rust",
+    "tree-sitter-java",
+    "tree-sitter-groovy",
+    "tree-sitter-c",
+    "tree-sitter-cpp",
+    "tree-sitter-ruby",
+    "tree-sitter-c-sharp",
+    "tree-sitter-kotlin",
+    "tree-sitter-scala",
+    "tree-sitter-php",
+    "tree-sitter-swift",
+    "tree-sitter-lua",
+    "tree-sitter-zig",
+    "tree-sitter-powershell",
+    "tree-sitter-elixir",
+    "tree-sitter-objc",
+    "tree-sitter-julia",
+    "tree-sitter-verilog",
+    "tree-sitter-fortran",
+    "tree-sitter-bash",
+    "tree-sitter-json",
+]
+
+[project.urls]
+Repository = "https://github.com/safishamsi/graphify"
+
+[project.optional-dependencies]
+mcp       = ["mcp"]
+neo4j     = ["neo4j"]
+pdf       = ["pypdf", "markdownify"]
+watch     = ["watchdog"]
+svg       = ["matplotlib", "numpy>=2.0; python_version >= '3.13'"]
+leiden    = ["graspologic; python_version < '3.13'"]
+office    = ["python-docx", "openpyxl"]
+google    = ["openpyxl"]
+postgres  = ["psycopg[binary]"]
+video     = ["faster-whisper; python_version >= '3.11'", "yt-dlp"]
+ollama    = ["openai"]
+bedrock   = ["boto3"]
+anthropic = ["anthropic"]
+gemini    = ["openai", "tiktoken"]
+openai    = ["openai", "tiktoken"]
+chinese   = ["jieba"]
+sql       = ["tree-sitter-sql"]
+dm        = ["tree-sitter-dm"]
+terraform = ["tree-sitter-hcl"]
+all = [
+    "mcp", "neo4j", "pypdf", "markdownify", "watchdog",
+    "graspologic; python_version < '3.13'",
+    "python-docx", "openpyxl",
+    "faster-whisper; python_version >= '3.11'", "yt-dlp",
+    "matplotlib", "numpy>=2.0; python_version >= '3.13'",
+    "openai", "tiktoken", "boto3", "anthropic",
+    "tree-sitter-sql", "jieba", "tree-sitter-dm", "tree-sitter-hcl",
+]
+
+[project.scripts]
+graphify = "graphify.__main__:main"
+
+[tool.uv]
+package = true
+
+[tool.setuptools]
+packages = ["graphify"]
+include-package-data = false
+
+[tool.setuptools.package-data]
+graphify = [
+    "skill-copilot.md",
+    "skill-vscode.md",
+    "skills/copilot/references/*.md",
+    "skills/vscode/references/*.md",
+    "always_on/vscode-instructions.md",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E9", "F63", "F7", "F82"]
+
+[tool.pyright]
+include = ["graphify"]
+pythonVersion = "3.10"
+typeCheckingMode = "basic"

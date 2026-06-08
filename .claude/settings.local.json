@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(gh api *)",
+      "WebFetch(domain:github.com)",
+      "WebFetch(domain:api.github.com)",
+      "WebFetch(domain:raw.githubusercontent.com)",
+      "Bash(curl -s \"https://raw.githubusercontent.com/safishamsi/graphify/v8/graphify/skill-copilot.md\")",
+      "Bash(curl -s \"https://raw.githubusercontent.com/safishamsi/graphify/v8/graphify/skill-vscode.md\")",
+      "Bash(curl -s \"https://raw.githubusercontent.com/safishamsi/graphify/v8/README.md\")",
+      "Bash(curl -s \"https://raw.githubusercontent.com/safishamsi/graphify/v8/pyproject.toml\")",
+      "Bash(curl -s \"https://api.github.com/repos/safishamsi/graphify/contents/graphify\")",
+      "Bash(python3 -c \"import json,sys; data=json.load\\(sys.stdin\\); [print\\(f['name']\\) for f in data if f['type']=='file' and f['name'].endswith\\('.py'\\)]\")",
+      "Bash(curl -sf https://raw.githubusercontent.com/safishamsi/graphify/v8/LICENSE -o /Users/daryl.c.m.cabacungan/Desktop/projects/graphify-clone/LICENSE)"
+    ]
+  }
+}
